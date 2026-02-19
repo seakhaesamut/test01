@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knee Goniometer</title>
+
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    margin-top: 50px;
+}
+
+.angle {
+    font-size: 60px;
+    font-weight: bold;
+}
+
+button {
+    font-size: 20px;
+    padding: 10px 20px;
+    margin: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🦵 Knee Angle</h1>
+
+<div class="angle" id="angle">0°</div>
+
+<button onclick="calibrate()">Calibrate (Leg Straight)</button>
+
+<script>
+
+let offset = 0;
+
+function calibrate(){
+    offset = currentAngle;
+}
+
+let currentAngle = 0;
+
+function handleOrientation(event){
+
+    // beta = front-back tilt
+    currentAngle = event.beta;
+
+    let kneeAngle = currentAngle - offset;
+
+    document.getElementById("angle").innerHTML =
+        kneeAngle.toFixed(1) + "°";
+}
+
+// iPhone permission
+if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+    document.body.addEventListener('click', function () {
+        DeviceOrientationEvent.requestPermission()
+            .then(response => {
+                if (response === 'granted') {
+                    window.addEventListener(
+                        'deviceorientation',
+                        handleOrientation
+                    );
+                }
+            });
+    }, { once: true });
+} else {
+    window.addEventListener(
+        'deviceorientation',
+        handleOrientation
+    );
+}
+
+</script>
+
+</body>
+</html>
